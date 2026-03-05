@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 18: Điện Tử Tương Tự - Toàn Tập</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --card-bg: #161b22;
+            --primary: #58a6ff;
+            --accent: #7ee787;
+            --text: #c9d1d9;
+            --border: #30363d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        #music-box {
+            position: fixed;
+            bottom: 20px; left: 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--primary);
+            padding: 10px; border-radius: 30px;
+            z-index: 1000; display: flex; align-items: center; gap: 10px;
+        }
+
+        nav {
+            position: sticky; top: 0;
+            background: rgba(22, 27, 34, 0.95);
+            border-bottom: 1px solid var(--border);
+            padding: 10px; display: flex; justify-content: center; gap: 15px;
+            z-index: 999; flex-wrap: wrap;
+        }
+
+        nav a { color: var(--primary); text-decoration: none; font-weight: bold; font-size: 0.9rem; }
+
+        header {
+            text-align: center; padding: 60px 20px;
+            background: linear-gradient(180deg, #1f6feb 0%, var(--bg) 100%);
+        }
+
+        .container { max-width: 1000px; margin: auto; padding: 20px; }
+
+        section {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px; margin-bottom: 40px;
+        }
+
+        h2 { color: var(--accent); border-bottom: 2px solid var(--border); padding-bottom: 10px; }
+        h3 { color: var(--primary); margin-top: 25px; }
+
+        .image-placeholder {
+            background: #000; border: 1px dashed #444;
+            padding: 20px; text-align: center; margin: 15px 0; border-radius: 8px;
+        }
+
+        .formula {
+            background: #000; padding: 15px; border-radius: 5px;
+            font-family: "Courier New", monospace; color: #fff; display: inline-block;
+        }
+
+        #quiz-container { background: #000; padding: 25px; border-radius: 15px; border: 2px solid var(--primary); }
+        .btn {
+            background: var(--primary); color: white; border: none;
+            padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; margin: 5px;
+        }
+        .btn:hover { opacity: 0.8; }
+
+        .history-box { display: flex; gap: 20px; align-items: center; background: #21262d; padding: 15px; border-radius: 10px; }
+        
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid var(--border); padding: 12px; text-align: left; }
+        th { background: #1f6feb; }
+    </style>
+</head>
+<body>
+
+<div id="music-box">
+    <button onclick="toggleMusic()" class="btn" id="mBtn" style="padding: 5px 15px;">🎵 Play Lo-Fi</button>
+    <audio id="bgm" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<nav>
+    <a href="#i">I. Tín Hiệu Tương Tự</a>
+    <a href="#ii">II. Hệ Thống Xử Lý</a>
+    <a href="#iii">III. Mạch Xử Lý</a>
+    <a href="#iv">IV. Lịch Sử</a>
+    <a href="#game">Ôn Tập</a>
+</nav>
+
+<header>
+    <h1>BÀI 18: GIỚI THIỆU VỀ ĐIỆN TỬ TƯƠNG TỰ</h1>
+</header>
+
+<div class="container">
+
+    <section id="i">
+        <h2>I. TÍN HIỆU TƯƠNG TỰ (ANALOG SIGNAL)</h2>
+        <p><strong>1. Khái niệm:</strong> Là tín hiệu có biên độ biến đổi <b>liên tục</b> theo thời gian. Được biểu diễn thông qua dòng điện hoặc điện áp, gọi chung là <b>tín hiệu điện</b>.</p>
+        
+        <div class="image-placeholder">
+            <img src="hình 18,3.png">
+        </div>
+
+        <p><strong>2. Phân loại:</strong></p>
+        <ul>
+            <li><b>Tuần hoàn:</b> Lặp lại đặc tính (biên độ, tần số, pha) sau mỗi chu kỳ T.</li>
+            <li><b>Không tuần hoàn:</b> Không có sự lặp lại định kỳ.</li>
+        </ul>
+
+        <p><b>Các đại lượng đặc trưng của tín hiệu tuần hoàn:</b></p>
+        <ul>
+            <li><b>Chu kì (T):</b> Thời gian để tín hiệu lặp lại trạng thái ban đầu.</li>
+            <li><b>Tần số (f):</b> Số chu kì trong 1 giây. f = 1/T (đơn vị: Hz).</li>
+            <li><b>Biên độ:</b> Giá trị lớn nhất của tín hiệu.</li>
+            <li><b>Pha:</b> Đại lượng xác định trạng thái dao động tại một thời điểm.</li>
+        </ul>
+
+        <div class="image-placeholder">
+            <img src="hình 18.4.png" alt="Hình 18.4">
+        </div>
+
+        <h3>Thông tin bổ sung: Microphone điện động</h3>
+        <p>Sóng âm → Màng rung → Cuộn dây dao động trong từ trường → Xuất hiện suất điện động → Dòng điện xoay chiều.</p>
+
+        <h3>Ví dụ về tín hiệu tương tự trong thực tế</h3>
+        <ul>
+            <li>Tín hiệu âm thanh trong micro.</li>
+            <li>Tín hiệu hình ảnh trong camera analog.</li>
+            <li>Tín hiệu điện tim (ECG) trong y học.</li>
+        </ul>
+    </section>
+
+    <section id="ii">
+        <h2>II. HỆ THỐNG XỬ LÝ TÍN HIỆU TƯƠNG TỰ</h2>
+        <p>Sơ đồ khối hệ thống truyền âm thanh (Hình 18.6):</p>
+        <div class="image-placeholder">
+            <img src="hình 18.6.png" alt="Hình 18.6">
+        </div>
+        <div style="background: #000; padding: 20px; border-radius: 10px; font-size: 0.8rem; overflow-x: auto; white-space: nowrap;">
+            Âm thanh → [Bộ chuyển đổi] → [Khuếch đại] → [Điều chế] → [Bộ phát] → (Kênh truyền) → [Bộ thu] → [Giải điều chế] → [Khuếch đại CS] → Loa
+        </div>
+
+        <h3>Chức năng từng khối</h3>
+        <ul>
+            <li><b>Bộ chuyển đổi:</b> Biến đổi tín hiệu vật lí (âm thanh) thành tín hiệu điện.</li>
+            <li><b>Khuếch đại:</b> Tăng biên độ tín hiệu.</li>
+            <li><b>Điều chế:</b> Ghép tín hiệu thông tin vào sóng mang cao tần.</li>
+            <li><b>Bộ phát:</b> Phát tín hiệu ra môi trường truyền.</li>
+            <li><b>Bộ thu:</b> Thu tín hiệu từ môi trường.</li>
+            <li><b>Giải điều chế:</b> Tách tín hiệu thông tin khỏi sóng mang.</li>
+            <li><b>Khuếch đại công suất:</b> Tăng công suất đủ lớn để phát ra loa.</li>
+        </ul>
+    </section>
+
+    <section id="iii">
+        <h2>III. MỘT SỐ MẠCH XỬ LÝ TÍN HIỆU CƠ BẢN</h2>
+        
+        <h3>1. Mạch Khuếch đại biên độ</h3>
+        <p>Làm cho biên độ tín hiệu ra lớn hơn biên độ tín hiệu vào.</p>
+        <div class="formula">Hệ số khuếch đại: A = U_ra / U_vào</div>
+        <p><i>Đặc điểm:</i> Tín hiệu ra ngược pha 180° so với tín hiệu vào (trong mạch dùng transistor E chung).</p>
+
+        <p><b>Phân loại mạch khuếch đại transistor:</b></p>
+        <ul>
+            <li>Mạch E chung (CE)</li>
+            <li>Mạch B chung (CB)</li>
+            <li>Mạch C chung (CC)</li>
+        </ul>
+
+        <h3>2. Mạch Điều chế biên độ (AM)</h3>
+        <p>Trộn tín hiệu thông tin (tần số thấp) vào sóng mang (tần số cao) để truyền đi xa.</p>
+        <p><b>Bản chất:</b> Biên độ sóng mang thay đổi theo tín hiệu thông tin, còn tần số sóng mang giữ nguyên.</p>
+        
+        <h3>3. Mạch Giải điều chế biên độ</h3>
+        <p>Khôi phục lại tín hiệu thông tin ban đầu từ sóng AM.</p>
+        <p><b>Linh kiện chính:</b> Diode (tách sóng), Tụ điện C (nạp/phóng), Điện trở R.</p>
+
+        <p><b>Nguyên lí hoạt động:</b></p>
+        <ul>
+            <li>Diode chỉ cho dòng điện đi qua một chiều → tách phần bao tín hiệu.</li>
+            <li>Tụ điện C nạp và phóng điện để làm phẳng tín hiệu.</li>
+            <li>Điện trở R giúp ổn định điện áp ra.</li>
+        </ul>
+
+        <h3>So sánh AM và FM</h3>
+        <table>
+            <tr>
+                <th>Tiêu chí</th>
+                <th>AM</th>
+                <th>FM</th>
+            </tr>
+            <tr>
+                <td>Đại lượng thay đổi</td>
+                <td>Biên độ</td>
+                <td>Tần số</td>
+            </tr>
+            <tr>
+                <td>Chất lượng âm thanh</td>
+                <td>Trung bình</td>
+                <td>Tốt hơn</td>
+            </tr>
+            <tr>
+                <td>Chống nhiễu</td>
+                <td>Kém</td>
+                <td>Tốt</td>
+            </tr>
+        </table>
+    </section>
+
+    <section id="iv">
+        <h2>IV. NHÂN VẬT LỊCH SỬ</h2>
+        <div class="history-box">
+            <div>
+                <p><b>1906: Reginald Fessenden</b><br>Người phát minh ra điều chế biên độ (AM).</p>
+            </div>
+            <div style="border-left: 2px solid var(--border); padding-left: 20px;">
+                <p><b>1933: Edwin Howard Armstrong</b><br>Người phát minh ra điều chế tần số (FM).</p>
+            </div>
+        </div>
+        <p style="margin-top:15px;">
+            Sự ra đời của điều chế AM và FM đã mở đầu cho kỉ nguyên truyền thanh và truyền thông vô tuyến hiện đại.
+        </p>
+    </section>
+
+    <section id="game">
+        <h2>🎮 MINI GAME ÔN TẬP</h2>
+        <div id="quiz-container">
+            <div id="game-ui">
+                <p id="q-text" style="font-size: 1.2rem; font-weight: bold;">Bấm nút để bắt đầu kiểm tra kiến thức!</p>
+                <div id="ans-zone">
+                    <button class="btn" onclick="startQuiz()">Bắt đầu học thôi!</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <center><p>Bài 18 - Giới thiệu về điện tử tương tự</p></center>
+</footer>
+
+<script>
+    const music = document.getElementById('bgm');
+    const mBtn = document.getElementById('mBtn');
+    
+    function toggleMusic() {
+        if(music.paused) { music.play(); mBtn.innerText = "⏸ Pause"; }
+        else { music.pause(); mBtn.innerText = "🎵 Play Lo-Fi"; }
+    }
+
+    const data = [
+        { q: "Tín hiệu tương tự biến đổi như thế nào?", a: ["Rời rạc", "Liên tục", "Không đổi"], c: 1 },
+        { q: "Công thức tính hệ số khuếch đại A là?", a: ["Uvào/Ura", "Ura/Uvào", "Ura*Uvào"], c: 1 },
+        { q: "Ai phát minh ra sóng FM năm 1933?", a: ["Fessenden", "Armstrong", "Tesla"], c: 1 },
+        { q: "Mạch giải điều chế dùng Diode để làm gì?", a: ["Tách sóng", "Khuếch đại", "Phát sóng"], c: 0 }
+    ];
+
+    let step = 0;
+    let score = 0;
+
+    function startQuiz() {
+        step = 0; score = 0;
+        showQ();
+    }
+
+    function showQ() {
+        const item = data[step];
+        document.getElementById('q-text').innerText = `Câu ${step+1}: ${item.q}`;
+        const zone = document.getElementById('ans-zone');
+        zone.innerHTML = "";
+        item.a.forEach((opt, i) => {
+            const b = document.createElement('button');
+            b.className = "btn";
+            b.innerText = opt;b.onclick = () => {
+                if(i === item.c) score++;
+                step++;
+                if(step < data.length) showQ();
+                else endQuiz();
+            };
+            zone.appendChild(b);
+        });
+    }
+
+    function endQuiz() {
+        document.getElementById('q-text').innerText = `Kết quả: ${score}/${data.length}`;
+        document.getElementById('ans-zone').innerHTML = '<button class="btn" onclick="startQuiz()">Thử lại</button>';
+    }
+</script>
+
+</body>
+</html>
